@@ -1,0 +1,69 @@
+{% extends 'calificaciones/base.html' %}
+
+{% block title %}Eliminar Calificación - Sistema de Calificaciones{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-exclamation-triangle me-2"></i>Confirmar Eliminación
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-warning me-2"></i>
+                    <strong>¡Atención!</strong> Esta acción no se puede deshacer.
+                </div>
+                
+                <h5>¿Está seguro de que desea eliminar esta calificación?</h5>
+                
+                <div class="card mt-3">
+                    <div class="card-body">
+                        <h6 class="card-title">Detalles de la Calificación:</h6>
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Estudiante:</strong></td>
+                                <td>{{ calificacion.nombre_estudiante }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Identificación:</strong></td>
+                                <td>{{ calificacion.identificacion }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Asignatura:</strong></td>
+                                <td>{{ calificacion.asignatura }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Notas:</strong></td>
+                                <td>{{ calificacion.nota1 }}, {{ calificacion.nota2 }}, {{ calificacion.nota3 }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Promedio:</strong></td>
+                                <td>
+                                    <span class="badge bg-{% if calificacion.promedio >= 3.0 %}success{% else %}danger{% endif %}">
+                                        {{ calificacion.promedio }}
+                                    </span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <form method="post" class="mt-4">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'listar_calificaciones' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash me-1"></i>Eliminar Definitivamente
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

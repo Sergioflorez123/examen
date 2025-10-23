@@ -1,0 +1,124 @@
+{% extends 'calificaciones/base.html' %}
+
+{% block title %}Crear Calificación - Sistema de Calificaciones{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-plus me-2"></i>{{ titulo }}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.nombre_estudiante.id_for_label }}" class="form-label">
+                                {{ form.nombre_estudiante.label }}
+                            </label>
+                            {{ form.nombre_estudiante }}
+                            {% if form.nombre_estudiante.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.nombre_estudiante.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.identificacion.id_for_label }}" class="form-label">
+                                {{ form.identificacion.label }}
+                            </label>
+                            {{ form.identificacion }}
+                            {% if form.identificacion.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.identificacion.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="{{ form.asignatura.id_for_label }}" class="form-label">
+                            {{ form.asignatura.label }}
+                        </label>
+                        {{ form.asignatura }}
+                        {% if form.asignatura.errors %}
+                            <div class="text-danger">
+                                {% for error in form.asignatura.errors %}
+                                    <small>{{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.nota1.id_for_label }}" class="form-label">
+                                {{ form.nota1.label }}
+                            </label>
+                            {{ form.nota1 }}
+                            {% if form.nota1.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.nota1.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.nota2.id_for_label }}" class="form-label">
+                                {{ form.nota2.label }}
+                            </label>
+                            {{ form.nota2 }}
+                            {% if form.nota2.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.nota2.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.nota3.id_for_label }}" class="form-label">
+                                {{ form.nota3.label }}
+                            </label>
+                            {{ form.nota3 }}
+                            {% if form.nota3.errors %}
+                                <div class="text-danger">
+                                    {% for error in form.nota3.errors %}
+                                        <small>{{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Nota:</strong> El promedio se calculará automáticamente al guardar la calificación.
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'listar_calificaciones' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-1"></i>Volver a la Lista
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save me-1"></i>Guardar Calificación
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'calificaciones/base.html' %}
+
+{% block title %}Promedio General - Sistema de Calificaciones{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>Estadísticas Generales
+                </h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card bg-primary text-white text-center">
+                            <div class="card-body">
+                                <i class="fas fa-chart-line fa-3x mb-3"></i>
+                                <h3 class="card-title">Promedio General</h3>
+                                <h1 class="display-4">{{ promedio_general|floatformat:2 }}</h1>
+                                <p class="card-text">de todos los estudiantes</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-4">
+                        <div class="card bg-success text-white text-center">
+                            <div class="card-body">
+                                <i class="fas fa-users fa-3x mb-3"></i>
+                                <h3 class="card-title">Total de Estudiantes</h3>
+                                <h1 class="display-4">{{ total_estudiantes }}</h1>
+                                <p class="card-text">registros en el sistema</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    <i class="fas fa-info-circle me-2"></i>Información del Cálculo
+                                </h5>
+                                <p class="card-text">
+                                    El promedio general se calcula sumando todos los promedios individuales 
+                                    de los estudiantes y dividiendo entre el número total de registros.
+                                </p>
+                                <p class="card-text">
+                                    <strong>Fórmula:</strong> Promedio General = (Suma de todos los promedios) / (Número de estudiantes)
+                                </p>
+                                <p class="card-text">
+                                    <strong>Resultado:</strong> {{ promedio_general|floatformat:2 }} / 5.00
+                                </p>
+                                
+                                {% if promedio_general >= 3.0 %}
+                                    <div class="alert alert-success">
+                                        <i class="fas fa-check-circle me-2"></i>
+                                        <strong>¡Excelente!</strong> El promedio general está por encima del mínimo requerido (3.0).
+                                    </div>
+                                {% else %}
+                                    <div class="alert alert-warning">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                        <strong>Atención:</strong> El promedio general está por debajo del mínimo requerido (3.0).
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-center mt-4">
+                    <a href="{% url 'listar_calificaciones' %}" class="btn btn-primary">
+                        <i class="fas fa-arrow-left me-1"></i>Volver a la Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
